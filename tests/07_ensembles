@@ -1,0 +1,7 @@
+array v1 = [1, 2, 3, 4];
+array v2 = [3, 4, 5, 6];
+array u; array i; array d;
+u = union v1 [7, 8];
+i = intersection v1 v2;
+d = difference [10, 20, 3] v2;
+u; i; d;

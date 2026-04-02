@@ -1,0 +1,6 @@
+array v1 = [12, 5, 8, 20, 5, 3];
+int a; int b; int c;
+a = secondmin v1;
+b = secondmax [1, 10, 5, 8];
+c = median [1, 2, 3, 4, 5];
+a; b; c;

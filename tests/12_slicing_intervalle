@@ -1,0 +1,6 @@
+array v1 = [10, 20, 30, 40, 50];
+int s1; int s2; int s3;
+s1 = sum v1[1..3];
+s2 = max v1[0..4];
+s3 = min v1[2..2];
+s1; s2; s3;

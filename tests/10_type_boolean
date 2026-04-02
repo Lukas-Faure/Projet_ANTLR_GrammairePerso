@@ -1,0 +1,7 @@
+array v1 = [1, 2];
+array v2;
+boolean flag1 = true;
+boolean flag2;
+flag1 = isempty v2;
+flag2 = isempty [10];
+flag1; flag2;

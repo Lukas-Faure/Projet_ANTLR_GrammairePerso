@@ -1,0 +1,7 @@
+int a;
+array v = [1, 2];
+boolean b = true;
+
+a = sum variableFantome;
+a = nbvalsup v v;
+readarray b v;

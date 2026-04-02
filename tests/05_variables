@@ -1,0 +1,4 @@
+array v1 = [1, 2, 3];
+int s;
+s = sum v1;
+s;

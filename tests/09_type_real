@@ -1,0 +1,5 @@
+array v = [10, 15, 12, 18];
+real m1; real m2 = 3.14;
+m1 = mean v;
+m2 = mean [1, 2];
+m1; m2;

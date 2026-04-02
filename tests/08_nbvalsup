@@ -1,0 +1,7 @@
+array v = [1, 5, 8, 2, 9];
+int seuil = 4;
+int a; int b; int c;
+a = nbvalsup 4 [1, 5, 8, 2, 9];
+b = nbvalsup seuil v;
+c = nbvalsup 6 v;
+a; b; c;

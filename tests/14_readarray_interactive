@@ -1,0 +1,9 @@
+array v1;
+int taille = 3;
+array v2;
+
+readarray 2 v1;
+readarray taille v2;
+
+v1;
+v2;

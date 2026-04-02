@@ -1,0 +1,323 @@
+=== 01_base_operation ===
+Symbol Table after parsing:
+{}
+------------------------
+------------------------
+Symbol Table after interpretation:
+{}
+
+=== 02_affectation ===
+Symbol Table after parsing:
+{var1=Variable{ID=var1, type=int, value=null}
+}
+------------------------
+int var1 = null is int value : null
+var1 = sum [1, 2, 3] is 6
+var1 is 6
+------------------------
+Symbol Table after interpretation:
+{var1=Variable{ID=var1, type=int, value=6}
+}
+
+=== 03_erreur_syntaxe ===
+Syntax Error!
+Token "div" (line 2, column 8): no viable alternative at input 'var1=div'
+Rule Stack : [program, instruction, affectation]
+
+=== 04_erreur_type ===
+** Semantic Errors **
+Error: variable 'var1' of type array and 'simpleOp sum [1, 2, 3]' of type int, hint:
+types should be the same! (2, 1)
+** Semantic Errors **
+
+=== 05_variables ===
+Symbol Table after parsing:
+{s=Variable{ID=s, type=int, value=null}
+v1=Variable{ID=v1, type=array, value=[1, 2, 3]}
+}
+------------------------
+array v1 = [1, 2, 3] is array value : [1, 2, 3]
+int s = null is int value : null
+s = sum [1, 2, 3] is 6
+s is 6
+------------------------
+Symbol Table after interpretation:
+{s=Variable{ID=s, type=int, value=6}
+v1=Variable{ID=v1, type=array, value=[1, 2, 3]}
+}
+
+=== 06_secondmin_max_median ===
+Symbol Table after parsing:
+{a=Variable{ID=a, type=int, value=null}
+b=Variable{ID=b, type=int, value=null}
+c=Variable{ID=c, type=int, value=null}
+v1=Variable{ID=v1, type=array, value=[12, 5, 8, 20, 5, 3]}
+}
+------------------------
+array v1 = [12, 5, 8, 20, 5, 3] is array value : [12, 5, 8, 20, 5, 3]
+int a = null is int value : null
+int b = null is int value : null
+int c = null is int value : null
+a = secondmin [12, 5, 8, 20, 5, 3] is 5
+b = secondmax [1, 10, 5, 8] is 8
+c = median [1, 2, 3, 4, 5] is 3
+a is 5
+b is 8
+c is 3
+------------------------
+Symbol Table after interpretation:
+{a=Variable{ID=a, type=int, value=5}
+b=Variable{ID=b, type=int, value=8}
+c=Variable{ID=c, type=int, value=3}
+v1=Variable{ID=v1, type=array, value=[12, 5, 8, 20, 5, 3]}
+}
+
+=== 07_ensembles ===
+Symbol Table after parsing:
+{d=Variable{ID=d, type=array, value=null}
+u=Variable{ID=u, type=array, value=null}
+i=Variable{ID=i, type=array, value=null}
+v1=Variable{ID=v1, type=array, value=[1, 2, 3, 4]}
+v2=Variable{ID=v2, type=array, value=[3, 4, 5, 6]}
+}
+------------------------
+array v1 = [1, 2, 3, 4] is array value : [1, 2, 3, 4]
+array v2 = [3, 4, 5, 6] is array value : [3, 4, 5, 6]
+array u = null is array value : null
+array i = null is array value : null
+array d = null is array value : null
+u = union [1, 2, 3, 4] [7, 8] is [1, 2, 3, 4, 7, 8]
+i = intersection [1, 2, 3, 4] [3, 4, 5, 6] is [3, 4]
+d = difference [10, 20, 3] [3, 4, 5, 6] is [10, 20]
+u is [1, 2, 3, 4, 7, 8]
+i is [3, 4]
+d is [10, 20]
+------------------------
+Symbol Table after interpretation:
+{d=Variable{ID=d, type=array, value=[10, 20]}
+u=Variable{ID=u, type=array, value=[1, 2, 3, 4, 7, 8]}
+i=Variable{ID=i, type=array, value=[3, 4]}
+v1=Variable{ID=v1, type=array, value=[1, 2, 3, 4]}
+v2=Variable{ID=v2, type=array, value=[3, 4, 5, 6]}
+}
+
+=== 08_nbvalsup ===
+Symbol Table after parsing:
+{a=Variable{ID=a, type=int, value=null}
+seuil=Variable{ID=seuil, type=int, value=4}
+b=Variable{ID=b, type=int, value=null}
+c=Variable{ID=c, type=int, value=null}
+v=Variable{ID=v, type=array, value=[1, 5, 8, 2, 9]}
+}
+------------------------
+array v = [1, 5, 8, 2, 9] is array value : [1, 5, 8, 2, 9]
+int seuil = 4 is int value : 4
+int a = null is int value : null
+int b = null is int value : null
+int c = null is int value : null
+a = nbvalsup 4 [1, 5, 8, 2, 9] is 3
+b = nbvalsup 4 [1, 5, 8, 2, 9] is 3
+c = nbvalsup 6 [1, 5, 8, 2, 9] is 2
+a is 3
+b is 3
+c is 2
+------------------------
+Symbol Table after interpretation:
+{a=Variable{ID=a, type=int, value=3}
+seuil=Variable{ID=seuil, type=int, value=4}
+b=Variable{ID=b, type=int, value=3}
+c=Variable{ID=c, type=int, value=2}
+v=Variable{ID=v, type=array, value=[1, 5, 8, 2, 9]}
+}
+
+=== 09_type_real ===
+Symbol Table after parsing:
+{m1=Variable{ID=m1, type=real, value=null}
+m2=Variable{ID=m2, type=real, value=3.14}
+v=Variable{ID=v, type=array, value=[10, 15, 12, 18]}
+}
+------------------------
+array v = [10, 15, 12, 18] is array value : [10, 15, 12, 18]
+real m1 = null is real value : null
+real m2 = 3.14 is real value : 3.14
+m1 = mean [10, 15, 12, 18] is 13.75
+m2 = mean [1, 2] is 1.5
+m1 is 13.75
+m2 is 1.5
+------------------------
+Symbol Table after interpretation:
+{m1=Variable{ID=m1, type=real, value=13.75}
+m2=Variable{ID=m2, type=real, value=1.5}
+v=Variable{ID=v, type=array, value=[10, 15, 12, 18]}
+}
+
+=== 10_type_boolean ===
+Symbol Table after parsing:
+{flag2=Variable{ID=flag2, type=boolean, value=null}
+flag1=Variable{ID=flag1, type=boolean, value=true}
+v1=Variable{ID=v1, type=array, value=[1, 2]}
+v2=Variable{ID=v2, type=array, value=null}
+}
+------------------------
+array v1 = [1, 2] is array value : [1, 2]
+array v2 = null is array value : null
+boolean flag1 = true is boolean value : true
+boolean flag2 = null is boolean value : null
+flag1 = isempty v2 is true
+flag2 = isempty [10] is false
+flag1 is true
+flag2 is false
+------------------------
+Symbol Table after interpretation:
+{flag2=Variable{ID=flag2, type=boolean, value=false}
+flag1=Variable{ID=flag1, type=boolean, value=true}
+v1=Variable{ID=v1, type=array, value=[1, 2]}
+v2=Variable{ID=v2, type=array, value=null}
+}
+
+=== 11_mapping ===
+Symbol Table after parsing:
+{res4=Variable{ID=res4, type=array, value=null}
+res1=Variable{ID=res1, type=array, value=null}
+res3=Variable{ID=res3, type=array, value=null}
+res2=Variable{ID=res2, type=array, value=null}
+facteur=Variable{ID=facteur, type=int, value=2}
+base=Variable{ID=base, type=array, value=[10, 20, 30]}
+}
+------------------------
+array base = [10, 20, 30] is array value : [10, 20, 30]
+int facteur = 2 is int value : 2
+array res1 = null is array value : null
+array res2 = null is array value : null
+array res3 = null is array value : null
+array res4 = null is array value : null
+res1 = map add 5 [10, 20, 30] is [15, 25, 35]
+res2 = map mul 2 [1, 2, 3] is [2, 4, 6]
+res3 = map sub 5 [10, 20, 30] is [5, 15, 25]
+res4 = map div 2 [10, 20] is [5, 10]
+res1 is [15, 25, 35]
+res2 is [2, 4, 6]
+res3 is [5, 15, 25]
+res4 is [5, 10]
+------------------------
+Symbol Table after interpretation:
+{res4=Variable{ID=res4, type=array, value=[5, 10]}
+res1=Variable{ID=res1, type=array, value=[15, 25, 35]}
+res3=Variable{ID=res3, type=array, value=[5, 15, 25]}
+res2=Variable{ID=res2, type=array, value=[2, 4, 6]}
+facteur=Variable{ID=facteur, type=int, value=2}
+base=Variable{ID=base, type=array, value=[10, 20, 30]}
+}
+
+=== 12_slicing_intervalle ===
+Symbol Table after parsing:
+{s3=Variable{ID=s3, type=int, value=null}
+v1=Variable{ID=v1, type=array, value=[10, 20, 30, 40, 50]}
+s1=Variable{ID=s1, type=int, value=null}
+s2=Variable{ID=s2, type=int, value=null}
+}
+------------------------
+array v1 = [10, 20, 30, 40, 50] is array value : [10, 20, 30, 40, 50]
+int s1 = null is int value : null
+int s2 = null is int value : null
+int s3 = null is int value : null
+s1 = sum [20, 30, 40] is 90
+s2 = max [10, 20, 30, 40, 50] is 50
+s3 = min [30] is 30
+s1 is 90
+s2 is 50
+s3 is 30
+------------------------
+Symbol Table after interpretation:
+{s3=Variable{ID=s3, type=int, value=30}
+v1=Variable{ID=v1, type=array, value=[10, 20, 30, 40, 50]}
+s1=Variable{ID=s1, type=int, value=90}
+s2=Variable{ID=s2, type=int, value=50}
+}
+
+=== 13_slicing_erreur ===
+** Semantic Errors **
+Error: interval [3..1] is out of bounds for array 'v1' of size 5 (8, 10)
+** Semantic Errors **
+
+=== 14_readarray_interactive ===
+Symbol Table after parsing:
+{taille=Variable{ID=taille, type=int, value=3}
+v1=Variable{ID=v1, type=array, value=null}
+v2=Variable{ID=v2, type=array, value=null}
+}
+------------------------
+array v1 = null is array value : null
+int taille = 3 is int value : 3
+array v2 = null is array value : null
+>>> Saisie interactive demandée pour le tableau 'v1' (2 éléments attendus) <<<
+Entrez l'élément 1/2 : 2
+Entrez l'élément 2/2 : 3
+v1 a été initialisé avec succès : [2, 3]
+>>> Saisie interactive demandée pour le tableau 'v2' (3 éléments attendus) <<<
+Entrez l'élément 1/3 : 5
+Entrez l'élément 2/3 : 4
+Entrez l'élément 3/3 : 2
+v2 a été initialisé avec succès : [5, 4, 2]
+v1 is [2, 3]
+v2 is [5, 4, 2]
+------------------------
+Symbol Table after interpretation:
+{taille=Variable{ID=taille, type=int, value=3}
+v1=Variable{ID=v1, type=array, value=[2, 3]}
+v2=Variable{ID=v2, type=array, value=[5, 4, 2]}
+}
+
+=== 15_readarray_anonyme ===
+Symbol Table after parsing:
+{monEntier=Variable{ID=monEntier, type=int, value=null}
+monTableau=Variable{ID=monTableau, type=array, value=null}
+}
+------------------------
+array monTableau = null is array value : null
+int monEntier = null is int value : null
+>>> Saisie d'un entier anonyme : 2
+monEntier = readint is 2
+>>> Saisie d'un tableau anonyme (2 éléments attendus) <<<
+Entrez l'élément 1/2 : 5
+Entrez l'élément 2/2 : 3
+monTableau = readarray monEntier is [5, 3]
+monEntier is 2
+monTableau is [5, 3]
+------------------------
+Symbol Table after interpretation:
+{monEntier=Variable{ID=monEntier, type=int, value=2}
+monTableau=Variable{ID=monTableau, type=array, value=[5, 3]}
+}
+
+=== 16_if_else ===
+Symbol Table after parsing:
+{test=Variable{ID=test, type=boolean, value=null}
+v1=Variable{ID=v1, type=array, value=[10, 20]}
+v2=Variable{ID=v2, type=array, value=null}
+}
+------------------------
+array v1 = [10, 20] is array value : [10, 20]
+array v2 = null is array value : null
+boolean test = null is boolean value : null
+test = isempty v1 is false
+>>> Condition fausse : exécution du bloc ELSE
+v2 = [1, 1] is [1, 1]
+test = isempty v2 is false
+>>> Condition fausse : pas de bloc ELSE à exécuter
+v1 is [10, 20]
+v2 is [1, 1]
+test is false
+------------------------
+Symbol Table after interpretation:
+{test=Variable{ID=test, type=boolean, value=false}
+v1=Variable{ID=v1, type=array, value=[10, 20]}
+v2=Variable{ID=v2, type=array, value=[1, 1]}
+}
+
+=== 17_erreur_semantique ===
+** Semantic Errors **
+Error: variable 'variableFantome' not declared (5, 9)
+Error: variable 'v' is not of type int (6, 14)
+Error: variable 'b' is not of type int (7, 11)
+** Semantic Errors **

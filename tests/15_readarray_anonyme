@@ -1,0 +1,8 @@
+array monTableau;
+int monEntier;
+
+monEntier = readint;
+monTableau = readarray monEntier;
+
+monEntier;
+monTableau;

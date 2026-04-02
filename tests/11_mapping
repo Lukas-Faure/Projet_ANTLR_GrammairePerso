@@ -1,0 +1,10 @@
+array base = [10, 20, 30];
+int facteur = 2;
+array res1; array res2; array res3; array res4;
+
+res1 = map add 5 base;
+res2 = map mul facteur [1, 2, 3];
+res3 = map sub 5 base;
+res4 = map div 2 [10, 20];
+
+res1; res2; res3; res4;
